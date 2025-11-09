@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .completed { text-decoration: line-through; color: gray; }
+        .todo { margin-bottom: 10px; }
+        .category { font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>To-Do List</h1>
+
+<form th:action="@{/add}" method="post">
+    <select name="category" required>
+        <option value="" disabled selected>Select Category</option>
+        <option>Personal</option>
+        <option>Academic</option>
+        <option>Skill Development</option>
+        <option>Daily Chores</option>
+        <option>Leisure</option>
+    </select>
+    <input type="text" name="task" placeholder="Task" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<div th:each="todo : ${todos}" class="todo">
+        <span th:classappend="${todo.completed} ? 'completed' : ''">
+            <span class="category" th:text="${todo.category} + ': '"></span>
+            <span th:text="${todo.task}"></span>
+        </span>
+    <a th:href="@{/toggle/{id}(id=${todo.id})}">✔</a>
+    <a th:href="@{/delete/{id}(id=${todo.id})}">❌</a>
+</div>
+</body>
+</html>
